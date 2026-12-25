@@ -1,0 +1,14 @@
+# macOS metadata
+.DS_Store
+
+# Generated output directories
+build/
+
+# Simulation executables and waveforms
+*.vvp
+*.vcd
+*.fst
+
+# Generated iCE40 configuration and bitstreams
+*.asc
+*.bin
