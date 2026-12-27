@@ -1,0 +1,19 @@
+# Lattice iCE40UP5K-B-EVN, board schematic Rev A, SG48 package.
+# Source: FPGA-UG-02001-1.2, Figures A.3/A.4, pages 27/28.
+# https://www.latticesemi.com/api/document/download?id=51987
+# Numbers in set_io are FPGA PACKAGE pins, not header positions.
+# Bank 2: VCCIO_2 is supplied from +3.3V through R74 (1 ohm).
+# PCF assigns pins; it does not configure the physical supply voltage.
+# Use 0V/3.3V input drive with a common ground; never apply 5V.
+# J3 is marked DNI: check header population and pin 1 before wiring.
+# J3 pin 19 = GND; J3 pin 1 = +3.3V. Do not drive the output externally.
+# Actual board revision, rail voltage and programming jumpers remain unchecked.
+
+# a: J3 pin 3, IOB_8A, Bank 2 (input)
+set_io a 4
+
+# b: J3 pin 5, IOB_9B, Bank 2 (input)
+set_io b 3
+
+# y: J3 pin 7, IOB_4A, Bank 2 (output)
+set_io y 48
