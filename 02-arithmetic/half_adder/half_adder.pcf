@@ -1,0 +1,24 @@
+# Lattice iCE40UP5K-B-EVN, Revision A, iCE40UP5K-SG48.
+# Verified against FPGA-UG-02001-1.2, schematic Figures A.3/A.4,
+# pages 27/28 (schematic sheets 3/4, Board Rev A).
+# https://www.latticesemi.com/api/document/download?id=51987
+# set_io numbers are FPGA PACKAGE pins, not header positions.
+# Banks 0 and 2 use the board's 3.3V I/O supply; do not apply 5V.
+# Pin directions come from half_adder.v; this file assigns locations/pull-ups.
+
+# a: pin 23, IOT_37A, Bank 0, SW2 switch 1 (contacts 1-8), also J2-3.
+# b: pin 25, IOT_36B, Bank 0, SW2 switch 2 (contacts 2-7), also J2-5.
+# Switches close to GND: ON/closed = 0; OFF/open = 1 with pull-up enabled.
+# External pull-ups R80/R79 are marked DNI in the schematic.
+set_io -pullup yes a 23
+set_io -pullup yes b 25
+
+# sum: pin 48, IOB_4A, Bank 2 -> J3-7 (4A).
+set_io sum 48
+
+# carry: pin 45, IOB_5B, Bank 2 -> J3-9 (5B).
+set_io carry 45
+
+# Outputs are GPIOs, not onboard LEDs. J3-19 is GND.
+# J3 is marked DNI: confirm installed header and orientation before wiring.
+# Schematic verified; physical wiring/jumpers not inspected in this step.
